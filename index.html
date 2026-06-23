@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A Museum Quote Gallery — discover wisdom displayed as framed artworks." />
+  <title>Random Quote Generator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="museum-header">
+    <p class="museum-name">Small Words, Big Inspiration</p>
+    <h1 class="museum-title">Random Quote Generator</h1>
+    <p class="museum-subtitle">Words Worth Displaying</p>
+  </header>
+
+  <div class="ornament" aria-hidden="true">
+    <span class="ornament-line"></span>
+    <span class="ornament-diamond"></span>
+    <span class="ornament-line"></span>
+  </div>
+
+  <main>
+    <div class="frame-wrapper">
+      <article id="quote-frame" aria-live="polite" aria-atomic="true">
+        <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+
+        <p id="quote-text"></p>
+
+        <div class="author-line" aria-hidden="true">
+          <span class="author-rule"></span>
+        </div>
+
+        <p id="quote-author"></p>
+      </article>
+    </div>
+
+    <div class="btn-wrapper">
+      <button id="new-quote-btn" type="button" aria-label="Display a new quote">
+        New Quote
+      </button>
+    </div>
+  </main>
+
+  <footer class="museum-footer" aria-label="Footer">
+    <div class="footer-rule" aria-hidden="true"></div>
+    <p class="footer-text">
+      Random Quote Generator &mdash; CodeAlpha Internship Task
+    </p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

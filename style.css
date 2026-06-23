@@ -1,0 +1,299 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --cream: #f5f0e8;
+  --cream-dark: #ede6d6;
+  --beige: #d9cdb8;
+  --gold: #b8975a;
+  --gold-light: #d4b07a;
+  --gold-dark: #8a6e3a;
+  --brown: #2c1f0e;
+  --charcoal: #3a3028;
+  --shadow: rgba(44, 31, 14, 0.18);
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--cream);
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 39px,
+      rgba(184, 151, 90, 0.06) 39px,
+      rgba(184, 151, 90, 0.06) 40px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 39px,
+      rgba(184, 151, 90, 0.06) 39px,
+      rgba(184, 151, 90, 0.06) 40px
+    );
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: "Georgia", "Times New Roman", serif;
+  color: var(--charcoal);
+  padding: 2rem 1rem;
+}
+
+/* ── Museum header ── */
+.museum-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.museum-name {
+  font-size: 0.75rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.6rem;
+}
+
+.museum-title {
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: normal;
+  color: var(--brown);
+  letter-spacing: 0.04em;
+}
+
+.museum-subtitle {
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--beige);
+}
+
+/* ── Decorative rule ── */
+.ornament {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 3rem;
+}
+
+.ornament-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+  max-width: 180px;
+}
+
+.ornament-diamond {
+  width: 8px;
+  height: 8px;
+  background: var(--gold);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+/* ── Quote frame ── */
+.frame-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 680px;
+  margin-bottom: 3rem;
+}
+
+/* Outer moulding shadow */
+.frame-wrapper::before {
+  content: "";
+  position: absolute;
+  inset: -18px;
+  background: var(--cream-dark);
+  border: 1px solid var(--beige);
+  box-shadow:
+    0 8px 32px var(--shadow),
+    inset 0 0 0 6px var(--cream),
+    inset 0 0 0 7px rgba(184, 151, 90, 0.3);
+  z-index: 0;
+}
+
+/* Inner gold border */
+.frame-wrapper::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border: 2px solid var(--gold);
+  box-shadow:
+    inset 0 0 0 1px rgba(184, 151, 90, 0.4),
+    0 0 0 1px rgba(184, 151, 90, 0.2);
+  z-index: 1;
+}
+
+#quote-frame {
+  position: relative;
+  z-index: 2;
+  background: var(--cream);
+  border: 1px solid rgba(184, 151, 90, 0.25);
+  padding: 3.5rem 3rem 3rem;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+#quote-frame.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.quote-mark {
+  font-size: 5rem;
+  line-height: 0.5;
+  color: var(--gold-light);
+  font-family: "Georgia", serif;
+  display: block;
+  margin-bottom: 1.4rem;
+  opacity: 0.7;
+}
+
+#quote-text {
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  line-height: 1.85;
+  color: var(--brown);
+  font-style: italic;
+  letter-spacing: 0.01em;
+}
+
+.author-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 2rem;
+}
+
+.author-rule {
+  width: 28px;
+  height: 1px;
+  background: var(--gold);
+}
+
+#quote-author {
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  font-style: normal;
+}
+
+/* ── Exhibit number ── */
+.exhibit-label {
+  position: absolute;
+  bottom: -38px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--beige);
+  white-space: nowrap;
+  z-index: 2;
+}
+
+/* ── Button ── */
+.btn-wrapper {
+  margin-top: 1rem;
+}
+
+#new-quote-btn {
+  appearance: none;
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold-dark);
+  font-family: "Georgia", "Times New Roman", serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  padding: 0.9rem 2.4rem;
+  cursor: pointer;
+  position: relative;
+  transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+#new-quote-btn::before,
+#new-quote-btn::after {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border: 1px solid var(--gold);
+  transition: border-color 0.25s ease;
+}
+
+#new-quote-btn::before {
+  top: -3px;
+  left: -3px;
+  border-right: none;
+  border-bottom: none;
+}
+
+#new-quote-btn::after {
+  bottom: -3px;
+  right: -3px;
+  border-left: none;
+  border-top: none;
+}
+
+#new-quote-btn:hover {
+  background: var(--gold);
+  color: var(--cream);
+  box-shadow: 0 4px 18px rgba(184, 151, 90, 0.3);
+}
+
+#new-quote-btn:hover::before,
+#new-quote-btn:hover::after {
+  border-color: var(--cream);
+}
+
+#new-quote-btn:active {
+  transform: translateY(1px);
+}
+
+/* ── Footer ── */
+.museum-footer {
+  margin-top: 4rem;
+  text-align: center;
+}
+
+.footer-rule {
+  width: 60px;
+  height: 1px;
+  background: var(--beige);
+  margin: 0 auto 0.8rem;
+}
+
+.footer-text {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--beige);
+}
+
+/* ── Responsive ── */
+@media (max-width: 480px) {
+  .frame-wrapper::before {
+    inset: -12px;
+  }
+
+  .frame-wrapper::after {
+    inset: -4px;
+  }
+
+  #quote-frame {
+    padding: 2.5rem 1.5rem 2rem;
+  }
+
+  .ornament-line {
+    max-width: 80px;
+  }
+}
